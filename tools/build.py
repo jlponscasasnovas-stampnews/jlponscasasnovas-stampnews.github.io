@@ -70,7 +70,6 @@ T = {
   s_h3='Our first Stamp: La República de amarillo',
   s_p2='“La República de amarillo” was one of the first steps of this project, in October 2026, and the start of a new way of relating to information.',
   s_p3='It is not just about saving news, but about building our own archive of knowledge.',
-  draft='Draft text, pending final approval by Josep.',
   s_link='Read the original story in El País',
   rep_alt='Our first Stamp: La República de amarillo, an AI-generated editorial illustration',
   rep_cap='AI-generated editorial illustration · Source story: El País, 17 Oct 2026',
@@ -136,7 +135,6 @@ T = {
   s_h3='Nuestro primer Stamp: La República de amarillo',
   s_p2='«La República de amarillo» representa uno de los primeros pasos de este proyecto, en octubre de 2026, y el inicio de una nueva forma de relacionarnos con la información.',
   s_p3='No se trata solamente de guardar noticias, sino de construir nuestro propio archivo de conocimiento.',
-  draft='Texto en borrador, pendiente de la aprobación definitiva de Josep.',
   s_link='Leer la noticia original en El País',
   rep_alt='Nuestro primer Stamp: La República de amarillo, ilustración editorial generada con IA',
   rep_cap='Ilustración editorial generada con IA · Noticia original: El País, 17 oct. 2026',
@@ -311,13 +309,11 @@ def home(L):
 <div class="story-text">
 <p class="kicker">{t['s_kicker']}</p>
 <h2 id="story-h">{t['s_h2']}</h2>
-<!-- DRAFT: philosophy text pending Josep's final approval. Remove the draft note below once approved. -->
 <p>{t['s_p'][0]}</p>
 <p>{t['s_p'][1]}</p>
 <h3>{t['s_h3']}</h3>
 <p>{t['s_p2']}</p>
 <p>{t['s_p3']}</p>
-<p class="draft-note">{t['draft']}</p>
 <p><a href="{ELPAIS}" rel="noopener" hreflang="es" style="font-weight:600">{t['s_link']} →</a></p>
 </div>
 </div>
