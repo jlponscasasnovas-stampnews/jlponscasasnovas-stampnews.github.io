@@ -68,13 +68,14 @@ T = {
   s_p=['Stamp News was born from a simple concern. Every day we read news that sparks our interest, makes us think and helps us understand the world. Yet much of it ends up lost among hundreds of links.',
        'We wanted a tool to keep that news, analyse it, organise it and find it again over time.'],
   s_h3='Our first Stamp: La República de amarillo',
-  s_p2='“La República de amarillo” was one of the first steps of this project, in October 2026, and the start of a new way of relating to information. It is not just about saving news, but about building your own archive of knowledge.',
+  s_p2='“La República de amarillo” was one of the first steps of this project, in October 2026, and the start of a new way of relating to information.',
+  s_p3='It is not just about saving news, but about building our own archive of knowledge.',
   draft='Draft text, pending final approval by Josep.',
   s_link='Read the original story in El País',
   rep_alt='Our first Stamp: La República de amarillo, an AI-generated editorial illustration',
   rep_cap='AI-generated editorial illustration · Source story: El País, 17 Oct 2026',
   faq_h2='Frequently asked questions',
-  faq=[('Is Stamp News free?', 'Yes. The free plan includes 20 AI analyses per month.'),
+  faq=[('Is Stamp News free?', 'Yes. The free plan includes 20 AI analyses per month, subject to service availability.'),
        ('Where are my Stamps stored?', 'In your own browser. You can export them as JSON or CSV at any time.'),
        ('Which browsers are supported?', 'Google Chrome on computers, from the Chrome Web Store.'),
        ('Can I use it on my phone?', 'Not yet: Stamp News is a Chrome extension for computers.'),
@@ -133,13 +134,14 @@ T = {
   s_p=['STAMP NEWS nace de una inquietud: cada día leemos noticias que despiertan nuestro interés, nos hacen reflexionar y nos ayudan a comprender el mundo. Sin embargo, muchas de ellas terminan perdiéndose entre cientos de enlaces.',
        'Quisimos crear una herramienta que permitiera conservar esas noticias, analizarlas, organizarlas y recuperarlas con el paso del tiempo.'],
   s_h3='Nuestro primer Stamp: La República de amarillo',
-  s_p2='«La República de amarillo» representa uno de los primeros pasos de este proyecto y el inicio de una nueva forma de relacionarnos con la información. No se trata solamente de guardar noticias, sino de construir nuestro propio archivo de conocimiento.',
+  s_p2='«La República de amarillo» representa uno de los primeros pasos de este proyecto, en octubre de 2026, y el inicio de una nueva forma de relacionarnos con la información.',
+  s_p3='No se trata solamente de guardar noticias, sino de construir nuestro propio archivo de conocimiento.',
   draft='Texto en borrador, pendiente de la aprobación definitiva de Josep.',
   s_link='Leer la noticia original en El País',
   rep_alt='Nuestro primer Stamp: La República de amarillo, ilustración editorial generada con IA',
   rep_cap='Ilustración editorial generada con IA · Noticia original: El País, 17 oct. 2026',
   faq_h2='Preguntas frecuentes',
-  faq=[('¿Stamp News es gratuito?', 'Sí. El plan gratuito incluye 20 análisis con IA al mes.'),
+  faq=[('¿Stamp News es gratuito?', 'Sí. El plan gratuito incluye 20 análisis con IA al mes, sujetos a la disponibilidad del servicio.'),
        ('¿Dónde se guardan mis Stamps?', 'En tu propio navegador. Puedes exportarlos en JSON o CSV cuando quieras.'),
        ('¿Qué navegadores admite?', 'Google Chrome en ordenador, desde Chrome Web Store.'),
        ('¿Puedo usarlo en el móvil?', 'Todavía no: Stamp News es una extensión de Chrome para ordenador.'),
@@ -314,6 +316,7 @@ def home(L):
 <p>{t['s_p'][1]}</p>
 <h3>{t['s_h3']}</h3>
 <p>{t['s_p2']}</p>
+<p>{t['s_p3']}</p>
 <p class="draft-note">{t['draft']}</p>
 <p><a href="{ELPAIS}" rel="noopener" hreflang="es" style="font-weight:600">{t['s_link']} →</a></p>
 </div>
