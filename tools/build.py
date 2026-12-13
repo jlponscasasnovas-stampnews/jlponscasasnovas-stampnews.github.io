@@ -4,12 +4,15 @@ Usage: python3 build.py <output dir>"""
 import html, os, sys
 
 OUT = sys.argv[1]
-SITE = 'https://jlponscasasnovas-stampnews.github.io'  # phase 5: change to https://stamp-news.com
+# Public address used in canonical, hreflang and Open Graph tags. Phase 5 (domain connection):
+#   python3 tools/build.py . https://stamp-news.com
+SITE = (sys.argv[2] if len(sys.argv) > 2 else 'https://jlponscasasnovas-stampnews.github.io').rstrip('/')
 CWS = 'https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee'
 FB = 'https://www.facebook.com/StampNewsOfficial'
 PRIVACY = '/-stamp-news-privacy/'
 ELPAIS = 'https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html'
 GV = 'https://globalvoices.org/2026/11/07/how-people-in-montenegro-are-making-their-country-cleaner/'
+GV_TITLE = 'How people in Montenegro are making their country cleaner'
 CCBY = 'https://creativecommons.org/licenses/by/3.0/'
 VERSION = '2.3.2'
 ZOOM_ICON = ('<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
@@ -33,7 +36,7 @@ T = {
   enlarge='Enlarge', enlarge_label='Enlarge: ',
   article_alt='Global Voices article “How people in Montenegro are making their country cleaner” open in Chrome',
   popup_alt='Stamp News analysis of a Global Voices article: key points, sentiment and category',
-  hero_cap=f'Real screenshot of Stamp News {VERSION}. Article: <a href="{GV}" rel="noopener">Global Voices</a>, <a href="{CCBY}" rel="noopener license">CC BY 3.0</a>.',
+  hero_cap=f'Real screenshot of Stamp News {VERSION}. Article: “<a href="{GV}" rel="noopener">{GV_TITLE}</a>” by Daria Dergacheva, Global Voices, <a href="{CCBY}" rel="noopener license">CC BY 3.0</a>; images omitted and layout simplified. Not affiliated with Global Voices.',
   v_kicker='Official demo · 45 seconds', v_h2='Discover Stamp News',
   v_label='Stamp News demo video, 45 seconds, with English subtitles',
   v_fallback='Your browser cannot play this video.', v_download='Download the video (MP4)',
@@ -55,7 +58,7 @@ T = {
          ('Your predictions', 'Write what you think will happen, with a probability.'),
          ('My Stamps', 'Search and filter every Stamp you have saved.'),
          ('Export', 'Download your archive as JSON or CSV.')],
-  gallery_alt='My Stamps gallery filtered by the tag recycling', gallery_cap='My Stamps, filtered by #recycling. Real screenshot.',
+  gallery_alt='My Stamps gallery filtered by the tag recycling', gallery_cap=f'My Stamps, filtered by #recycling. Real screenshot; the Stamp shows the Global Voices article cited above (<a href="{CCBY}" rel="noopener license">CC BY 3.0</a>).',
   t_h2='Transparent by design',
   cards=[('Stored in your browser.', 'Your Stamps are saved on your own device.'),
          ('Free plan.', '20 AI analyses per month.'),
@@ -98,7 +101,7 @@ T = {
   enlarge='Ampliar', enlarge_label='Ampliar: ',
   article_alt='Artículo de Global Voices «How people in Montenegro are making their country cleaner» abierto en Chrome',
   popup_alt='Análisis de Stamp News de un artículo de Global Voices: ideas clave, tono y categoría',
-  hero_cap=f'Captura real de Stamp News {VERSION}. Artículo: <a href="{GV}" rel="noopener" hreflang="en">Global Voices</a>, <a href="{CCBY}" rel="noopener license">CC BY 3.0</a>. La extensión está en inglés.',
+  hero_cap=f'Captura real de Stamp News {VERSION} (la extensión está en inglés). Artículo: «<a href="{GV}" rel="noopener" hreflang="en">{GV_TITLE}</a>», de Daria Dergacheva, Global Voices, <a href="{CCBY}" rel="noopener license">CC BY 3.0</a>; sin imágenes y con el diseño simplificado. Sin relación con Global Voices.',
   v_kicker='Demostración oficial · 45 segundos', v_h2='Descubre Stamp News',
   v_label='Vídeo de demostración de Stamp News, 45 segundos, con subtítulos en castellano',
   v_fallback='Tu navegador no puede reproducir este vídeo.', v_download='Descargar el vídeo (MP4)',
@@ -120,7 +123,7 @@ T = {
          ('Tus predicciones', 'Escribe lo que crees que pasará, con una probabilidad.'),
          ('My Stamps', 'Busca y filtra todos los Stamps que hayas guardado.'),
          ('Exportar', 'Descarga tu archivo en JSON o CSV.')],
-  gallery_alt='Galería My Stamps filtrada por la etiqueta recycling', gallery_cap='My Stamps, filtrado por #recycling. Captura real.',
+  gallery_alt='Galería My Stamps filtrada por la etiqueta recycling', gallery_cap=f'My Stamps, filtrado por #recycling. Captura real; el Stamp muestra el artículo de Global Voices citado arriba (<a href="{CCBY}" rel="noopener license">CC BY 3.0</a>).',
   t_h2='Transparente por diseño',
   cards=[('Guardado en tu navegador.', 'Tus Stamps se guardan en tu propio dispositivo.'),
          ('Plan gratuito.', '20 análisis con IA al mes.'),
@@ -172,13 +175,12 @@ def head(L, t, path, title, desc, extra=''):
 '''
 
 
-def header(L, t, on_home=True):
+def header(L, t, on_home=True, lang_links=None):
     base = '' if on_home else t['path']
     nav = ''.join(f'<li><a href="{base}{h}">{n}</a></li>' for h, n in t['nav'])
     en_cur = ' aria-current="true"' if L == 'en' else ''
     es_cur = ' aria-current="true"' if L == 'es' else ''
-    en_href = '/' if on_home else '/legal/'
-    es_href = '/es/' if on_home else '/es/aviso-legal/'
+    en_href, es_href = lang_links or (('/', '/es/') if on_home else ('/legal/', '/es/aviso-legal/'))
     return f'''<a class="skip" href="#main">{t['skip']}</a>
 <header class="site-header">
 <div class="wrap">
@@ -372,7 +374,7 @@ def notfound():
     t = T['en']
     body = ('<main id="main" class="page"><h1>Page not found</h1><p>This page does not exist. <a href="/">Go to the Stamp News home page</a>.</p>'
             '<h2 lang="es">Página no encontrada</h2><p lang="es">Esta página no existe. <a href="/es/">Ir a la portada de Stamp News</a>.</p></main>\n')
-    return head('en', t, '/404.html', 'Page not found — STAMP NEWS', 'Page not found.', '<meta name="robots" content="noindex">\n') + header('en', t, on_home=False) + body + footer('en', t)
+    return head('en', t, '/404.html', 'Page not found — STAMP NEWS', 'Page not found.', '<meta name="robots" content="noindex">\n') + header('en', t, on_home=False, lang_links=('/', '/es/')) + body + footer('en', t)
 
 
 def write(rel, text):
