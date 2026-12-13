@@ -1,304 +1,156 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STAMP NEWS — Noticias convertidas en sellos</title>
-  <meta name="description" content="Reúne noticias, vídeos y podcasts. Guarda tus fuentes y descubre distintas perspectivas sobre un mismo tema.">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-
-  <!-- Vista previa al compartir el enlace (Facebook, WhatsApp…) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="STAMP NEWS">
-  <meta property="og:title" content="STAMP NEWS — Noticias convertidas en sellos">
-  <meta property="og:description" content="Reúne noticias, vídeos y podcasts. Guarda tus fuentes y descubre distintas perspectivas sobre un mismo tema.">
-  <meta property="og:url" content="https://jlponscasasnovas-stampnews.github.io/">
-  <meta property="og:image" content="https://jlponscasasnovas-stampnews.github.io/assets/republica-amarillo.jpg">
-  <meta property="og:image:alt" content="Ilustración de STAMP NEWS creada con IA: estatua de la República con chaleco amarillo, en formato de sello.">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --cream: #f4ecd8;
-      --paper: #fbf6ea;
-      --ink: #161412;
-      --muted: #5c554b;
-      --red: #c8102e;
-      --red-dark: #9e0c24;
-      --rule: #1614121f;
-      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-      --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.6;
-    }
-    a { color: var(--red); }
-    a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-    /* ── Masthead ── */
-    .masthead { border-bottom: 3px double var(--ink); padding: 18px 0 14px; text-align: center; }
-    .dateline {
-      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-      border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 10px;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--red);
-    }
-    .brand img { width: 48px; height: 48px; }
-    .brand h1 {
-      margin: 0; font-family: var(--serif); font-weight: 900;
-      font-size: clamp(42px, 9vw, 92px); line-height: 1; letter-spacing: .01em;
-    }
-    .tagline-top {
-      margin: 10px 0 0; font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 17px;
-    }
-
-    /* ── Hero (dark band, like the Facebook cover) ── */
-    .hero-band {
-      background: radial-gradient(1200px 500px at 85% 0%, #2a1013 0%, transparent 60%), #111;
-      color: #f4ecd8; border-bottom: 6px solid var(--red);
-    }
-    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; padding: 48px 0 52px; }
-    .badge-row { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
-    .s-badge {
-      width: 58px; height: 58px; flex: none; border-radius: 12px; background: #e63946;
-      display: grid; place-items: center; position: relative;
-      font-family: var(--serif); font-weight: 900; font-size: 30px; color: #fff;
-    }
-    .s-badge::after { content: ""; position: absolute; inset: 8px; border: 2px dashed rgba(255,255,255,.75); border-radius: 6px; }
-    .kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #ff6b78; margin: 0; }
-    .hero h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(32px, 4.8vw, 54px); line-height: 1.06; margin: 0 0 16px; color: #fff; }
-    .hero h2 em { font-style: normal; color: #ff4d5e; }
-    .lede { font-size: 20px; line-height: 1.55; margin: 0 0 22px; color: #e9e1cf; }
-    .ticks { list-style: none; padding: 0; margin: 0 0 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
-    .ticks li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: #f4ecd8; }
-    .ticks li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #e63946; flex: none; }
-    .cta {
-      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-      background: #e63946; color: #fff; font-weight: 700; font-size: 18px;
-      padding: 15px 26px; border-radius: 999px; box-shadow: 0 8px 24px rgba(230,57,70,.35);
-    }
-    .cta:hover { background: #c8102e; }
-    .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .cta-note { display: block; margin-top: 12px; font-size: 13px; color: #b9b0a0; }
-    .hero-figure { margin: 0; }
-    .hero-figure img {
-      width: 100%; height: auto; display: block;
-      filter: drop-shadow(0 10px 22px rgba(22,20,18,.22));
-    }
-    figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 10px; }
-    .hero-band figcaption { color: #b9b0a0; }
-
-    /* ── Sections ── */
-    section { padding: 34px 0; border-top: 1px solid var(--rule); }
-    .section-title {
-      font-family: var(--serif); font-weight: 900; font-size: clamp(26px, 3.6vw, 36px);
-      margin: 0 0 6px; display: flex; align-items: center; gap: 12px;
-    }
-    .section-title::after { content: ""; flex: 1; height: 2px; background: var(--ink); opacity: .85; }
-    .section-intro { color: var(--muted); margin: 0 0 24px; max-width: 70ch; }
-
-    /* ── Stamp cards ── */
-    .stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-    .stamp {
-      position: relative; background: var(--paper); padding: 18px 18px 20px;
-      /* perforated edge */
-      --hole: radial-gradient(circle at center, var(--cream) 5px, transparent 5.5px);
-      background-image: var(--hole), var(--hole), var(--hole), var(--hole);
-      background-size: 16px 16px;
-      background-position: top -8px left 0, bottom -8px left 0, left -8px top 0, right -8px top 0;
-      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-      background-color: var(--paper);
-      box-shadow: 0 2px 10px rgba(22,20,18,.10);
-      display: flex; flex-direction: column;
-    }
-    .stamp-inner { border: 1.5px dashed #c8102e66; padding: 16px; flex: 1; display: flex; flex-direction: column; }
-    .stamp .source { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0 0 8px; }
-    .stamp h3 { font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 1.25; margin: 0 0 12px; }
-    .stamp h3 a { color: var(--ink); text-decoration: none; }
-    .stamp h3 a:hover { text-decoration: underline; text-decoration-color: var(--red); }
-    .stamp .meta { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
-    .stamp .open {
-      margin-top: auto; align-self: flex-start;
-      display: inline-flex; align-items: center; gap: 6px;
-      font-weight: 600; font-size: 15px; text-decoration: none;
-      color: #fff; background: var(--red); padding: 10px 14px; border-radius: 4px;
-    }
-    .stamp .open:hover { background: var(--red-dark); }
-    .stamp-thumb { margin: 0 0 14px; }
-    .stamp-thumb img { width: 100%; height: auto; display: block; }
-    .stamp-thumb figcaption { text-align: left; margin-top: 6px; }
-    .note { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
-
-    /* ── Features ── */
-    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 34px; list-style: none; padding: 0; margin: 0; }
-    .features li { border-left: 4px solid var(--red); padding: 4px 0 4px 16px; }
-    .features strong { display: block; font-family: var(--serif); font-size: 20px; margin-bottom: 2px; }
-    .img-link { display: block; border-radius: 2px; transition: transform .15s ease; }
-    .img-link:hover { transform: translateY(-2px); }
-    .img-link:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
-    .hero-band .img-link:focus-visible { outline-color: #fff; }
-    .limits { margin: 22px 0 0; font-size: 14px; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; }
-    .soon { margin-top: 26px; background: var(--paper); border: 1px solid var(--rule); padding: 16px 18px; border-radius: 4px; }
-    .soon h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .soon ul { margin: 0; padding-left: 20px; }
-
-    /* ── Footer ── */
-    footer { border-top: 3px double var(--ink); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
-    footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    footer a { color: var(--ink); }
-
-    /* ── Mobile ── */
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; gap: 30px; padding: 32px 0 38px; }
-      .hero-figure { max-width: 460px; margin: 0 auto; }
-      .stamps { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
-      .features { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      body { font-size: 16px; }
-      .wrap { padding: 0 16px; }
-      .lede { font-size: 18px; }
-      .brand img { width: 36px; height: 36px; }
-      .dateline { justify-content: center; }
-      .ticks { grid-template-columns: 1fr; }
-      .cta { width: 100%; justify-content: center; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAMP NEWS — From links to knowledge | AI news archive for Chrome</title>
+<meta name="description" content="Stamp News is a free Chrome extension that turns the article you are reading into a Stamp: key points, sentiment, possible impact and your tags, saved in your own news archive.">
+<link rel="canonical" href="https://jlponscasasnovas-stampnews.github.io/">
+<link rel="alternate" hreflang="en" href="https://jlponscasasnovas-stampnews.github.io/">
+<link rel="alternate" hreflang="es" href="https://jlponscasasnovas-stampnews.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://jlponscasasnovas-stampnews.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAMP NEWS">
+<meta property="og:title" content="STAMP NEWS — From links to knowledge">
+<meta property="og:description" content="Stamp News is a free Chrome extension that turns the article you are reading into a Stamp: key points, sentiment, possible impact and your tags, saved in your own news archive.">
+<meta property="og:url" content="https://jlponscasasnovas-stampnews.github.io/">
+<meta property="og:image" content="https://jlponscasasnovas-stampnews.github.io/assets/img/og-image-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stamp News: From links to knowledge.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D7262E">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon128.png">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/" aria-label="Stamp News home"><img src="/assets/img/logo.webp" alt="" width="60" height="61"><span>STAMP NEWS</span></a>
+<div class="nav">
+<nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#video">Video</a></li><li><a href="#story">Our story</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<p class="lang" aria-label="Language" style="margin:0"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">|</span><a href="/es/" hreflang="es" lang="es">ES</a></p>
+<a class="btn btn-sm" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee?hl=en">Add to Chrome</a>
+<details class="menu">
+<summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="#141414" stroke-width="2" stroke-linecap="round"/></svg></summary>
+<div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#video">Video</a></li><li><a href="#story">Our story</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></nav><a class="btn" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee?hl=en">Add to Chrome</a></div>
+</details>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<div class="hero-text">
+<p class="kicker">Chrome extension · AI news archive</p>
+<h1>From links to <em>knowledge.</em></h1>
+<p class="sub">Read smarter. Understand more. Save what matters.</p>
+<p class="body">Stamp News turns the article you are reading into a <strong>Stamp</strong>: key points, sentiment, possible impact and the tags you choose, saved with a screenshot in your own news archive.</p>
+<div class="cta-row"><a class="btn" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee?hl=en">Add to Chrome</a><a class="badge" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee?hl=en"><img src="/assets/img/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="192" height="58"></a></div>
+<p class="note">Free · 20 AI analyses per month · For Chrome on computers</p>
+</div>
+<div class="hero-media">
+<img class="article" src="/assets/img/shot-article.webp" alt="Global Voices article “How people in Montenegro are making their country cleaner” open in Chrome" width="1200" height="675">
+<div class="popup"><a class="zoom" href="/assets/img/shot-analysis.webp" aria-label="Enlarge: Stamp News analysis of a Global Voices article: key points, sentiment and category"><img src="/assets/img/shot-analysis.webp" alt="Stamp News analysis of a Global Voices article: key points, sentiment and category" width="280" height="544" fetchpriority="high"><span class="zoom-label" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Enlarge</span></a></div>
+<p class="caption">Real screenshot of Stamp News 2.3.2. Article: “<a href="https://globalvoices.org/2026/11/07/how-people-in-montenegro-are-making-their-country-cleaner/" rel="noopener">How people in Montenegro are making their country cleaner</a>” by Daria Dergacheva, Global Voices, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>; images omitted and layout simplified. Not affiliated with Global Voices.</p>
+</div>
+</div>
+</section>
+<div class="redbar"></div>
 
-  <header class="masthead">
-    <div class="wrap">
-      <div class="dateline">
-        <span>Edición digital</span>
-        <span>Archiva cualquier noticia con un clic</span>
-      </div>
-      <a class="brand" href="./" aria-label="STAMP NEWS — inicio">
-        <img src="assets/icon128.png" alt="" width="48" height="48">
-        <h1>STAMP NEWS</h1>
-      </a>
-      <p class="tagline-top">Cada noticia, un sello.</p>
-    </div>
-  </header>
+<section class="section video" id="video" aria-labelledby="video-h">
+<div class="wrap">
+<p class="kicker">Official demo · 45 seconds</p>
+<h2 id="video-h">Discover Stamp News</h2>
+<video controls preload="none" playsinline poster="/assets/img/video-poster-en.webp" width="1280" height="720" aria-label="Stamp News demo video, 45 seconds, with English subtitles">
+<source src="/assets/video/stampnews-demo-en.mp4" type="video/mp4">
+<p>Your browser cannot play this video. <a href="/assets/video/stampnews-demo-en.mp4">Download the video (MP4)</a></p>
+</video>
+<p class="note">English subtitles in the video. No autoplay, no cookies. Product demonstration using a previously generated AI analysis.</p>
+<details><summary>Read the video text</summary><ol><li>Reading the news? Open a news article.</li><li>Click Stamp News.</li><li>Discover key points, sentiment and category with AI.</li><li>Possible impact, key actors, tags and a suggested prediction.</li><li>Choose the tags you want to keep.</li><li>Save it as a Stamp, with a screenshot of the page.</li><li>Your personal news archive in My Stamps.</li><li>Find and filter your Stamps by tag.</li><li>Install Stamp News today.</li></ol><p style="margin-top:12px">Article shown: “How people in Montenegro are making their country cleaner”, Daria Dergacheva, <a href="https://globalvoices.org/2026/11/07/how-people-in-montenegro-are-making-their-country-cleaner/" rel="noopener">Global Voices</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>, reproduced with images omitted.</p></details>
+</div>
+</section>
 
-  <div class="hero-band">
-    <div class="wrap hero">
-      <div>
-        <div class="badge-row">
-          <span class="s-badge" aria-hidden="true">S</span>
-          <p class="kicker">Extensión para Google Chrome</p>
-        </div>
-        <h2>Reúne noticias, vídeos y <em>podcasts</em>.</h2>
-        <p class="lede">Guarda tus fuentes y descubre distintas perspectivas sobre un mismo tema.</p>
-        <ul class="ticks">
-          <li>Resumen en 5 puntos</li>
-          <li>Sentimiento e impacto</li>
-          <li>Actores clave</li>
-          <li>Tus propias predicciones</li>
-        </ul>
-        <a class="cta" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee" target="_blank" rel="noopener">Añadir a Chrome →</a>
-        <span class="cta-note">Disponible en Chrome Web Store.</span>
-      </div>
-      <figure class="hero-figure">
-        <a class="img-link" href="https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html" target="_blank" rel="noopener" aria-label="Abrir la noticia de origen en El País (se abre en una pestaña nueva)">
-          <img src="assets/republica-amarillo.jpg" width="1000" height="1250"
-               alt="Sello de STAMP NEWS: estatua de la República con un chaleco amarillo y el titular «La República de amarillo. Un símbolo para pensar la protesta social».">
-        </a>
-        <figcaption>Ilustración de STAMP NEWS creada con IA</figcaption>
-      </figure>
-    </div>
-  </div>
+<section class="section" id="how" aria-labelledby="how-h">
+<div class="wrap"><span id="que-hace"></span>
+<h2 id="how-h">How it works</h2>
+<p class="lead">Three steps, in your own browser.</p>
+<ol class="steps"><li><span class="num" aria-hidden="true">1</span><h3>Read</h3><p>Open any news article in Chrome.</p></li><li><span class="num" aria-hidden="true">2</span><h3>Analyse</h3><p>Click Stamp News. AI extracts the key points, sentiment, category, possible impact and key actors.</p></li><li><span class="num" aria-hidden="true">3</span><h3>Save</h3><p>Choose your tags and save it as a Stamp, with a screenshot, in My Stamps.</p></li></ol>
+</div>
+</section>
 
-  <main class="wrap">
+<section class="section features" id="features" aria-labelledby="features-h">
+<div class="wrap">
+<div class="features-text">
+<h2 id="features-h">Your personal news archive.</h2>
+<p class="lead">Everything you stamp stays organised and easy to find.</p>
+<ul class="feature-list"><li><strong>Key points with AI</strong><span>Checked against the article text, with sentiment and category.</span></li><li><strong>Impact and key actors</strong><span>Who is involved and what may change.</span></li><li><strong>Tags you choose</strong><span>Keep the AI suggestions you want, then filter by tag.</span></li><li><strong>Your predictions</strong><span>Write what you think will happen, with a probability.</span></li><li><strong>My Stamps</strong><span>Search and filter every Stamp you have saved.</span></li><li><strong>Export</strong><span>Download your archive as JSON or CSV.</span></li></ul>
+</div>
+<figure class="features-media" style="margin:0"><a class="zoom" href="/assets/img/shot-my-stamps.webp" aria-label="Enlarge: My Stamps gallery filtered by the tag recycling"><img src="/assets/img/shot-my-stamps.webp" alt="My Stamps gallery filtered by the tag recycling" width="1600" height="900" loading="lazy"><span class="zoom-label" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Enlarge</span></a><figcaption class="caption">My Stamps, filtered by #recycling. Real screenshot; the Stamp shows the Global Voices article cited above (<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>).</figcaption></figure>
+</div>
+</section>
 
-    <section aria-labelledby="sellos">
-      <h2 class="section-title" id="sellos">Nuestros sellos</h2>
-      <p class="section-intro">Un sello guarda la noticia con su título, su medio, la fecha y el enlace a la fuente original. Pulsa cualquier sello para abrir la noticia en su web.</p>
+<section class="section" aria-labelledby="transparency-h">
+<div class="wrap">
+<h2 id="transparency-h">Transparent by design</h2>
+<ul class="cards"><li><strong>Stored in your browser.</strong> Your Stamps are saved on your own device.</li><li><strong>Free plan.</strong> 20 AI analyses per month.</li><li><strong>Honest about limits.</strong> Long articles show a notice when only the first part is analysed.</li><li><strong>Text only.</strong> It does not transcribe videos or podcasts.</li></ul>
+</div>
+</section>
 
-      <div class="stamps">
-        <article class="stamp">
-          <div class="stamp-inner">
-            <p class="source">Francia · Sociedad</p>
-            <figure class="stamp-thumb">
-              <a class="img-link" href="https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html" target="_blank" rel="noopener" aria-label="Abrir la noticia de origen en El País (se abre en una pestaña nueva)">
-                <img src="assets/republica-amarillo.jpg" width="1000" height="1250" loading="lazy"
-                     alt="Ilustración: estatua de la República con chaleco amarillo.">
-              </a>
-              <figcaption>Ilustración de STAMP NEWS creada con IA</figcaption>
-            </figure>
-            <h3><a href="https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html" target="_blank" rel="noopener">La República de amarillo</a></h3>
-            <p class="meta">Un símbolo para pensar la protesta social · Noticia de origen: El País</p>
-            <a class="open" href="https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html" target="_blank" rel="noopener">Abrir la fuente →</a>
-          </div>
-        </article>
+<section class="section story" id="story" aria-labelledby="story-h">
+<div class="wrap"><span id="sellos"></span>
+<figure><a class="zoom" href="/assets/republica-amarillo.jpg" aria-label="Enlarge: Our first Stamp: La República de amarillo, an AI-generated editorial illustration"><img src="/assets/img/republica-amarillo.webp" alt="Our first Stamp: La República de amarillo, an AI-generated editorial illustration" width="380" height="475" loading="lazy"><span class="zoom-label" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Enlarge</span></a><figcaption class="caption">AI-generated editorial illustration · Source story: El País, 17 Oct 2026</figcaption></figure>
+<div class="story-text">
+<p class="kicker">Our story</p>
+<h2 id="story-h">From links to knowledge</h2>
+<p>Stamp News was born from a simple concern. Every day we read news that sparks our interest, makes us think and helps us understand the world. Yet much of it ends up lost among hundreds of links.</p>
+<p>We wanted a tool to keep that news, analyse it, organise it and find it again over time.</p>
+<h3>Our first Stamp: La República de amarillo</h3>
+<p>“La República de amarillo” was one of the first steps of this project, in October 2026, and the start of a new way of relating to information.</p>
+<p>It is not just about saving news, but about building our own archive of knowledge.</p>
+<p><a href="https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html" rel="noopener" hreflang="es" style="font-weight:600">Read the original story in El País →</a></p>
+</div>
+</div>
+</section>
 
-        <article class="stamp">
-          <div class="stamp-inner">
-            <p class="source">El País</p>
-            <h3><a href="https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html" target="_blank" rel="noopener">El regreso de los ‘chalecos amarillos’ y la rabia estudiantil incendian Francia</a></h3>
-            <p class="meta">Internacional · Sellado el 17 oct 2026</p>
-            <a class="open" href="https://elpais.com/internacional/2026-10-17/la-rabia-de-los-estudiantes-los-agricultores-y-los-funcionarios-confluye-en-una-gran-protesta-en-toda-francia.html" target="_blank" rel="noopener">Abrir la fuente →</a>
-          </div>
-        </article>
+<section class="section faq" id="faq" aria-labelledby="faq-h">
+<div class="wrap">
+<h2 id="faq-h">Frequently asked questions</h2>
+<dl><dt>Is Stamp News free?</dt><dd>Yes. The free plan includes 20 AI analyses per month, subject to service availability.</dd><dt>Where are my Stamps stored?</dt><dd>In your own browser. You can export them as JSON or CSV at any time.</dd><dt>Which browsers are supported?</dt><dd>Google Chrome on computers, from the Chrome Web Store.</dd><dt>Can I use it on my phone?</dt><dd>Not yet: Stamp News is a Chrome extension for computers.</dd><dt>Does it work with videos and podcasts?</dt><dd>Stamp News analyses the text of the page. It does not transcribe audio or video.</dd></dl>
+</div>
+</section>
 
-        <article class="stamp">
-          <div class="stamp-inner">
-            <p class="source">La Vanguardia</p>
-            <h3><a href="https://www.lavanguardia.com/politica/20261015/11659723/feijoo-dice-actualizara-pensiones-ipc-sanchez-acusa-derecha-mentir-elecciones.html" target="_blank" rel="noopener">Feijóo dice que actualizará las pensiones con el IPC y Sánchez acusa a la derecha de mentir hasta las elecciones</a></h3>
-            <p class="meta">Política · Sellado el 15 oct 2026</p>
-            <a class="open" href="https://www.lavanguardia.com/politica/20261015/11659723/feijoo-dice-actualizara-pensiones-ipc-sanchez-acusa-derecha-mentir-elecciones.html" target="_blank" rel="noopener">Abrir la fuente →</a>
-          </div>
-        </article>
-      </div>
+<section class="install" aria-labelledby="install-h">
+<div class="wrap">
+<div><h2 id="install-h">Install Stamp News today.</h2><p>From links to knowledge. Free, with 20 AI analyses per month.</p></div>
+<div class="cta-row"><a class="btn btn-white" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee?hl=en">Add to Chrome</a><a class="badge" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee?hl=en"><img src="/assets/img/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="166" height="50" loading="lazy"></a></div>
+</div>
+</section>
 
-      <p class="note">Ejemplos de sellos guardados con STAMP NEWS. Los enlaces llevan a las webs originales; el contenido pertenece a cada medio. STAMP NEWS no está afiliado a estos medios.</p>
-    </section>
-
-    <section aria-labelledby="que-hace">
-      <h2 class="section-title" id="que-hace">Qué hace hoy</h2>
-      <ul class="features">
-        <li><strong>Guarda cualquier página</strong>Noticias, vídeos o podcasts: con un clic, la página queda guardada como un sello con su título, el medio, la fecha, el enlace y una captura de lo que ves.</li>
-        <li><strong>Resumen con IA</strong>Un resumen en cinco puntos, el tono, los actores clave y el posible impacto de la noticia.</li>
-        <li><strong>Tu predicción</strong>Apunta qué crees que pasará y con qué probabilidad, y después marca si acertaste.</li>
-        <li><strong>Tu archivo, en tu navegador</strong>Busca y filtra tus sellos en «My stamps». Se guardan en tu propio dispositivo.</li>
-      </ul>
-      <p style="margin:26px 0 0"><a class="cta" href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee" target="_blank" rel="noopener">Empieza a sellar tus noticias hoy →</a></p>
-      <p class="limits">El análisis utiliza el texto accesible de la página; puede ser parcial. No transcribe automáticamente vídeos ni podcasts.</p>
-      <div class="soon">
-        <h3>En desarrollo</h3>
-        <ul>
-          <li>Exportar los sellos a JSON y a una tabla CSV.</li>
-          <li>Comparar cómo cuentan un mismo tema distintos medios.</li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap row">
-      <span><strong>STAMP NEWS</strong> · Proyecto de Josep Lluís Pons</span>
-      <span>
-        <a href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee" target="_blank" rel="noopener">Chrome Web Store</a>
-        · <a href="https://jlponscasasnovas-stampnews.github.io/-stamp-news-privacy/">Política de privacidad</a>
-        · <a href="mailto:jl.pons.casasnovas@gmail.com">Contacto</a>
-      </span>
-    </div>
-  </footer>
-
+<section class="section contact" id="contact" aria-labelledby="contact-h">
+<div class="wrap">
+<h2 id="contact-h">Contact</h2>
+<ul><li><strong>General</strong><a href="mailto:info@stamp-news.com">info@stamp-news.com</a></li><li><strong>Support</strong><a href="mailto:support@stamp-news.com">support@stamp-news.com</a></li><li><strong>Privacy</strong><a href="mailto:privacy@stamp-news.com">privacy@stamp-news.com</a></li><li><strong>Facebook</strong><a href="https://www.facebook.com/StampNewsOfficial" rel="noopener">@StampNewsOfficial</a></li></ul>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div><p class="name">STAMP NEWS</p><p style="margin:0">From links to knowledge.</p></div>
+<nav aria-label="Footer"><ul>
+<li><a href="/-stamp-news-privacy/">Privacy policy</a></li>
+<li><a href="/legal/">Legal notice</a></li>
+<li><a href="https://chromewebstore.google.com/detail/stamp-news/kjmjkenahmhaeeikhajmlklepaojkhee?hl=en">Chrome Web Store</a></li>
+<li><a href="https://www.facebook.com/StampNewsOfficial" rel="noopener">Facebook</a></li>
+</ul></nav>
+<p class="legal">© 2026 STAMP NEWS · Chrome is a trademark of Google LLC. · This website uses no cookies and no trackers. · Current version: 2.3.2</p>
+</div>
+</footer>
 </body>
 </html>
